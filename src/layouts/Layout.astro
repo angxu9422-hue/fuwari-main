@@ -267,8 +267,8 @@ const bannerOffset =
 		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={`${Astro.site}rss.xml`}/>
 		{/* - Umami分析（云-备用） 
 		<script defer src="https://cloud.umami.is/script.js" data-website-id="							" data-swup-ignore-script></script> */}
-		<!-- Umami 统计 -->
-		<script defer src="http://123.207.220.12:3000/script.js" data-website-id="b6532085-fe6c-4da9-a814-b3904b5d930a" data-swup-ignore-script></script>
+		<!-- Umami 统计（统计脚本与上报接口均由 EdgeOne 边缘函数同源代理，避免 HTTPS 混合内容拦截） -->
+		<script defer src="/script.js" data-website-id="b6532085-fe6c-4da9-a814-b3904b5d930a" data-swup-ignore-script></script>
 		<!-- Umami 访问量显示 -->
 		<script defer data-swup-ignore-script>
 			function loadUmamiStats() {

@@ -55,7 +55,15 @@ export async function onRequest(context) {
 
     const stats = await statsRes.json();
 
-    return new Response(JSON.stringify(stats), {
+    // Umami 返回的 pageviews 是嵌套对象 { value, change }，
+    // 这里拍平成数字，前端直接 data.pageviews 取值即可
+    const rawPageviews = stats.pageviews;
+    const pageviews =
+      typeof rawPageviews === 'object' && rawPageviews !== null
+        ? (rawPageviews.value ?? 0)
+        : (rawPageviews ?? 0);
+
+    return new Response(JSON.stringify({ pageviews }), {
       status: 200,
       headers: {
         'Content-Type': 'application/json',
