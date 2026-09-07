@@ -1,0 +1,19 @@
+{
+	"redirects": [
+		{
+			"source": "/s/giwifi",
+			"destination": "/posts/giwifi%E6%A0%A1%E5%9B%AD%E7%BD%91%E7%A0%B4%E8%A7%A3-openwrt%E5%A4%9A%E8%AE%BE%E5%A4%87%E5%85%B1%E4%BA%AB%E6%95%99%E7%A8%8B/",
+			"statusCode": 302
+		},
+		{
+			"source": "/s/pinpin",
+			"destination": "/posts/%E5%AE%BF%E8%88%8D%E6%9E%81%E9%80%9F%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA-immortalwrt-%E6%8B%BC%E6%8B%BCwifi%E4%BB%98%E8%B4%B9%E8%AE%A4%E8%AF%81%E6%95%99%E7%A8%8B/",
+			"statusCode": 302
+		},
+		{
+			"source": "/s/study",
+			"destination": "/posts/%E7%AB%8B%E5%B8%96%E4%B8%BA%E8%AF%81-%E5%A4%A7%E4%BA%8C%E5%A5%BD%E5%A5%BD%E5%AD%A6%E4%B9%A0/",
+			"statusCode": 302
+		}
+	]
+}
