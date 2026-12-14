@@ -10,6 +10,7 @@ import DisplaySettings from "./widget/DisplaySettings.svelte";
 import NavMenuPanel from "./widget/NavMenuPanel.astro";
 const className = Astro.props.class;
 
+const active = (path: string) => path === "/" ? Astro.url.pathname === "/" : Astro.url.pathname.startsWith(path);
 let links: NavBarLink[] = navBarConfig.links.map(
 	(item: NavBarLink | LinkPreset): NavBarLink => {
 		if (typeof item === "number") {
@@ -20,19 +21,20 @@ let links: NavBarLink[] = navBarConfig.links.map(
 );
 ---
 <div id="navbar" class="z-50 onload-animation">
-    <div class="absolute h-8 left-0 right-0 -top-8 bg-[var(--card-bg)] transition"></div> <!-- used for onload animation -->
     <div class:list={[
         className,
         "card-base border border-black/10 dark:border-white/10 !overflow-visible max-w-[var(--page-width)] h-[4.5rem] !rounded-t-none mx-auto flex items-center justify-between px-4"]}>
-        <a href={url('/')} class="btn-plain scale-animation rounded-lg h-[3.25rem] px-5 font-bold active:scale-95">
-            <div class="flex flex-row text-[var(--primary)] items-center text-md">
-                <Icon name="material-symbols:home-outline-rounded" class="text-[1.75rem] mb-1 mr-2" />
-                {siteConfig.title}
-            </div>
+        <a href={url('/')} class="brand" aria-label={siteConfig.title + " 首页"}>
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m7 9 7 7-7 7M17 23h8"/>
+                </svg>
+            </span>
+            {siteConfig.title}
         </a>
-        <div class="hidden md:flex">
+        <div class="nav-links hidden md:flex">
             {links.map((l) => {
-                return <a aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
+                return <a aria-current={!l.external && active(url(l.url)) ? "page" : undefined} aria-label={l.name} href={l.external ? l.url : url(l.url)} target={l.external ? "_blank" : null}
                           class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"
                 >
                     <div class="flex items-center">
@@ -85,4 +87,13 @@ function loadButtonScript() {
 }
 
 loadButtonScript();
+document.addEventListener("swup:content:replace", () => {
+    const path = location.pathname;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(".nav-links a")) {
+        const current = link.origin === location.origin &&
+            (link.pathname === "/" ? path === "/" : path.startsWith(link.pathname));
+        if (current) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+    }
+});
 </script>

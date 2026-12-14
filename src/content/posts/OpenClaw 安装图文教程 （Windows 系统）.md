@@ -1,7 +1,7 @@
 ---
 title: OpenClaw 安装图文教程（Windows）
 published: 2026-03-09
-description: "openclaw安装与使用."
+description: "从准备 Windows 环境到安装和启动 OpenClaw，跟着截图在自己的电脑上运行个人 AI 助手。"
 image: "./openclaw.jpg"
 tags: ["Blogging", "Customization"]
 category: Guides

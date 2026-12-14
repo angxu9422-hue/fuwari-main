@@ -18,5 +18,5 @@ const len = page.data.length;
 
 <MainGridLayout title={page.currentPage === 1 ? undefined : `第 ${page.currentPage} 页`}>
     <PostPage page={page}></PostPage>
-    <Pagination class="mx-auto onload-animation" page={page} style=`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`></Pagination>
+    {page.lastPage > 1 && <Pagination class="mx-auto onload-animation" page={page} style=`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`></Pagination>}
 </MainGridLayout>

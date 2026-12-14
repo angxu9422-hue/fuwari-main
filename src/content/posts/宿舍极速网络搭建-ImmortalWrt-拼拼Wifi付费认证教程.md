@@ -3,6 +3,7 @@ title: 宿舍极速网络搭建 & ImmortalWrt + 拼拼WiFi 实现付费认证
 published: 2026-09-07
 description: 为了改善宿舍网络卡顿、丢包的问题，用烽火 5G CPE Air + 红米 AC2100（刷 ImmortalWrt）搭建了一套稳定的宿舍网络，顺便用拼拼WiFi 实现扫码付费上网。本文记录完整硬件选型、刷机和配置步骤。
 image: ./pinpin-wifi-cover.png
+thumbnail: ./pinpin-wifi-cover.thumb.webp
 tags:
   - 路由器
   - 校园网

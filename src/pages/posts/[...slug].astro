@@ -23,9 +23,16 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content, headings } = await entry.render();
-
-const { remarkPluginFrontmatter } = await entry.render();
+const { Content, headings, remarkPluginFrontmatter } = await entry.render();
+const images = import.meta.glob<{ default: ImageMetadata }>(
+	"/src/content/posts/**/*.{png,jpg,jpeg,webp,avif,gif,svg}",
+);
+const cover = entry.data.image;
+const localCover = images[path.posix.join("/src/content/posts", getDir(entry.id), cover)];
+const coverSrc = localCover ? (await localCover()).default.src : cover;
+const shareImage = coverSrc && /^(https?:\/\/|\/)/.test(coverSrc)
+	? new URL(coverSrc, Astro.site).href
+	: undefined;
 
 const jsonLd = {
 	"@context": "https://schema.org",
@@ -42,11 +49,16 @@ const jsonLd = {
 	inLanguage: entry.data.lang
 		? entry.data.lang.replace("_", "-")
 		: siteConfig.lang.replace("_", "-"),
-	// TODO include cover image here
+	image: shareImage,
+	mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
 };
 ---
 <MainGridLayout banner={entry.data.image} title={entry.data.title} description={entry.data.description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings}>
-    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+    <Fragment slot="head">
+        {shareImage && <meta property="og:image" content={shareImage} />}
+        {shareImage && <meta name="twitter:image" content={shareImage} />}
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}></script>
+    </Fragment>
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
         <div id="post-container" class:list={["card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full border border-black/10 dark:border-white/10 ",
             {}
@@ -68,7 +80,8 @@ const jsonLd = {
             </div>
 
             <!-- title -->
-            <div class="relative onload-animation">                <div
+            <div class="relative onload-animation">
+                <h1
                     data-pagefind-body data-pagefind-weight="10" data-pagefind-meta="title"
                     class="transition w-full flex items-center font-bold mb-3
                     text-3xl md:text-[2.25rem]/[2.75rem]
@@ -82,7 +95,7 @@ const jsonLd = {
                         </span>
                     )}
                     <span>{entry.data.title}</span>
-                </div>
+                </h1>
             </div>
 
             <!-- description/excerpt -->
@@ -109,7 +122,7 @@ const jsonLd = {
             <!-- always show cover as long as it has one -->
 
             {entry.data.image &&
-                <ImageWrapper id="post-cover" src={entry.data.image} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-8 rounded-xl banner-container onload-animation"/>
+                <ImageWrapper id="post-cover" alt={entry.data.title} src={entry.data.image} basePath={path.join("content/posts/", getDir(entry.id))} class="mb-8 rounded-xl banner-container onload-animation"/>
             }
 
 

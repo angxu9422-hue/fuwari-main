@@ -21,7 +21,7 @@ export const siteConfig: SiteConfig = {
 	title: "mrx Blog",
 	subtitle: "Everything is possible.",
 	description:
-		"分享网络技术、服务器部署、内网穿透、静态网站搭建、CDN优化、容器化部署等技术教程与日常生活的个人技术博客",
+		"mrx 的个人博客，记录宿舍网络搭建、开发环境配置、AI 工具实践和大学生活。",
 
 	keywords: [
 		"mrx",
@@ -106,24 +106,24 @@ export const profileConfig: ProfileConfig = {
 	bio: "及时行乐",
 	links: [
 		{
-			name: "TikTok",
+			name: "抖音",
 			icon: "fa6-brands:tiktok", // Visit https://icones.js.org/ for icon codes
 			// You will need to install the corresponding icon set if it's not already included
 			// `pnpm add @iconify-json/<icon-set-name>`
 			url: "https://v.douyin.com/B-b7Hr-XI6w/",
 		},
 		{
-			name: "Steam",
+			name: "Steam 商店",
 			icon: "fa6-brands:steam",
 			url: "https://store.steampowered.com",
 		},
 		{
 			name: "GitHub",
 			icon: "fa6-brands:github",
-			url: "https://github.com/saicaca/fuwari",
+			url: "https://github.com/angxu9422-hue",
 		},
 		{
-			name: "GitHub",
+			name: "哔哩哔哩",
 			icon: "fa6-brands:bilibili",
 			url: "https://space.bilibili.com/670929139",
 		},
